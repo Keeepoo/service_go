@@ -1,0 +1,2 @@
+PASS: readiness, 50-event warmup, causal forecast, spike detection, cache hit and bypass equivalence
+{"sequence": 52, "sample_count": 50, "ready": true, "timestamp": "2026-12-26T12:12:36.699779Z", "cpu": {"mean": 40, "stddev": 0, "z_score": 0, "anomaly": true, "zero_variance": true}, "rps": {"mean": 500, "stddev": 0, "z_score": 0, "anomaly": true, "zero_variance": true}, "anomaly": true}

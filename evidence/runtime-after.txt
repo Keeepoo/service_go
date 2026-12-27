@@ -1,0 +1,2 @@
+go_sched_gomaxprocs_threads 1
+go_threads 6

@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences
+POST,/ingest,CatchResponseError('connection closed.'),10
+POST,/ingest,"CatchResponseError('URL http://localhost:18080/ingest: 0, original=timed out')",88

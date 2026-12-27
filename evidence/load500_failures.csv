@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences
+POST,/ingest,CatchResponseError('HTTP 503'),1
+POST,/ingest,CatchResponseError('HTTP 504'),55

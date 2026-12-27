@@ -1,0 +1,113 @@
+{
+  "runs": [
+    {
+      "name": "20261226T201715Z-fast500",
+      "source": "evidence/20261226T201715Z-fast500_stats.csv",
+      "requests": 145757,
+      "failures": 98,
+      "success_percent": 99.93276480717907,
+      "rps": 486.5028740509732,
+      "successful_rps": 486.1757729055257,
+      "mean_ms": 115.22651836304215,
+      "p95_ms": 290.0,
+      "p99_ms": 500.0
+    },
+    {
+      "name": "20261226T202228Z-fast500",
+      "source": "evidence/20261226T202228Z-fast500_stats.csv",
+      "requests": 148500,
+      "failures": 0,
+      "success_percent": 100.0,
+      "rps": 497.725691605944,
+      "successful_rps": 497.725691605944,
+      "mean_ms": 104.20447367112507,
+      "p95_ms": 230.0,
+      "p99_ms": 340.0
+    },
+    {
+      "name": "20261226T202733Z-docker500",
+      "source": "evidence/20261226T202733Z-docker500_stats.csv",
+      "requests": 148500,
+      "failures": 0,
+      "success_percent": 100.0,
+      "rps": 497.4374598089419,
+      "successful_rps": 497.4374598089419,
+      "mean_ms": 57.994063649210965,
+      "p95_ms": 150.0,
+      "p99_ms": 270.0
+    },
+    {
+      "name": "20261226T203235Z-docker1200",
+      "source": "evidence/20261226T203235Z-docker1200_stats.csv",
+      "requests": 347596,
+      "failures": 0,
+      "success_percent": 100.0,
+      "rps": 1160.668126347051,
+      "successful_rps": 1160.668126347051,
+      "mean_ms": 75.58104945024829,
+      "p95_ms": 160.0,
+      "p99_ms": 400.0
+    },
+    {
+      "name": "ingress1200",
+      "source": "evidence/ingress1200_stats.csv",
+      "requests": 183833,
+      "failures": 162453,
+      "success_percent": 11.630120816175548,
+      "rps": 1007.4597718051639,
+      "successful_rps": 117.16878863530712,
+      "mean_ms": 1075.5713077618168,
+      "p95_ms": 1400.0,
+      "p99_ms": 1700.0
+    },
+    {
+      "name": "load500",
+      "source": "evidence/load500_stats.csv",
+      "requests": 120512,
+      "failures": 56,
+      "success_percent": 99.95353159851301,
+      "rps": 409.1577496604493,
+      "successful_rps": 408.96762059462196,
+      "mean_ms": 313.3119801122792,
+      "p95_ms": 780.0,
+      "p99_ms": 2400.0
+    },
+    {
+      "name": "nginx500",
+      "source": "evidence/nginx500_stats.csv",
+      "requests": 148608,
+      "failures": 114,
+      "success_percent": 99.92328811369508,
+      "rps": 496.6062999059024,
+      "successful_rps": 496.22534384573555,
+      "mean_ms": 180.2340182451531,
+      "p95_ms": 370.0,
+      "p99_ms": 500.0
+    }
+  ],
+  "quality": {
+    "forecast_accuracy_percent": 100,
+    "fpr_percent": 7.96,
+    "recall_percent": 100,
+    "seed": 42,
+    "normal": 9900,
+    "anomalies": 100
+  },
+  "cache": {
+    "cached": {
+      "n": 200,
+      "mean_ms": 2.608855660801055,
+      "median_ms": 2.489614998921752,
+      "p95_ms": 3.424317023018375
+    },
+    "bypass": {
+      "n": 200,
+      "mean_ms": 2.6755403993593063,
+      "median_ms": 2.5800024886848405,
+      "p95_ms": 3.4472569823265076
+    },
+    "cache_hits": 200,
+    "mean_latency_reduction_percent": 2.4923839151978378,
+    "scope": "200 paired requests per mode after 20 warmup pairs; static shared snapshot; no concurrent ingest"
+  }
+}

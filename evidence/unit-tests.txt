@@ -1,0 +1,22 @@
+?   	telemetry-final/cmd/server	[no test files]
+=== RUN   TestSyntheticQuality
+seed=42 normal=9900 anomalies=100 accuracy(10% tolerance)=1.0000 false_positive=0.0796 recall=1.0000
+--- PASS: TestSyntheticQuality (0.01s)
+=== RUN   TestCausalWindow
+--- PASS: TestCausalWindow (0.00s)
+=== RUN   TestWarmup
+--- PASS: TestWarmup (0.00s)
+=== RUN   TestLast50
+--- PASS: TestLast50 (0.00s)
+=== RUN   TestValidation
+--- PASS: TestValidation (0.00s)
+=== RUN   TestVariance
+--- PASS: TestVariance (0.00s)
+PASS
+ok  	telemetry-final/internal/analytics	(cached)
+=== RUN   TestInvalidRequests
+--- PASS: TestInvalidRequests (0.00s)
+=== RUN   TestHealthAndMethod
+--- PASS: TestHealthAndMethod (0.00s)
+PASS
+ok  	telemetry-final/internal/api	0.664s

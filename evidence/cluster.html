@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:18px;font:14px Arial,sans-serif;color:#143348;background:#f5f8fa}h1{font-size:23px}small{color:#526674}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:14px;border:1px solid #d6e1e5;font:12px/1.5 monospace}footer{font-size:12px}</style><h1>Kubernetes и HPA</h1><small>Сохранённый вывод проверки итогового проекта</small><p>Источник: cluster-current.txt</p><pre>NAME                             READY   STATUS    RESTARTS     AGE
+pod/redis-master-0               1/1     Running   1 (8h ago)   25h
+pod/telemetry-7f5b8668cc-47nk4   1/1     Running   0            44s
+pod/telemetry-7f5b8668cc-7zvtd   1/1     Running   0            41s
+pod/telemetry-7f5b8668cc-nt2fz   1/1     Running   0            40s
+pod/telemetry-7f5b8668cc-pdv2r   1/1     Running   0            44s
+pod/telemetry-7f5b8668cc-xzqdz   1/1     Running   0            44s
+
+NAME                                            REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/telemetry   Deployment/telemetry   cpu: 125%/70%   2         5         5          25h
+</pre><footer>Снимок страницы с реальным логом. Это просмотр сохранённых результатов, а не терминал.</footer>

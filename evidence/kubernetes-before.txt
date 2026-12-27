@@ -1,0 +1,7 @@
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/redis-master-0              1/1     Running   0          65s
+pod/telemetry-d48c84c7f-82lmq   1/1     Running   0          71s
+pod/telemetry-d48c84c7f-9xwzn   1/1     Running   0          71s
+
+NAME                                            REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/telemetry   Deployment/telemetry   cpu: <unknown>/70%   2         5         2          71s

@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:18px;font:14px Arial,sans-serif;color:#143348;background:#f5f8fa}h1{font-size:23px}small{color:#526674}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:14px;border:1px solid #d6e1e5;font:12px/1.5 monospace}footer{font-size:12px}</style><h1>CPU-профиль Go</h1><small>Сохранённый вывод проверки итогового проекта</small><p>Источник: pprof-top.txt</p><pre>File: service
+Build ID: 6b3b5e86cedc0b816b3cd08044aa59f2501bc273
+Type: cpu
+Time: 2026-12-26 23:17:32 MSK
+Duration: 30s, Total samples = 7.60s (25.33%)
+Showing nodes accounting for 6.08s, 80.00% of 7.60s total
+Dropped 332 nodes (cum &lt;= 0.04s)
+      flat  flat%   sum%        cum   cum%
+     1.79s 23.55% 23.55%      1.79s 23.55%  runtime.futex
+     1.58s 20.79% 44.34%      1.58s 20.79%  internal/runtime/syscall.Syscall6
+     0.15s  1.97% 46.32%      0.32s  4.21%  encoding/json.checkValid
+     0.14s  1.84% 48.16%      0.14s  1.84%  runtime.madvise
+     0.14s  1.84% 50.00%      0.14s  1.84%  runtime.tgkill
+     0.12s  1.58% 51.58%      0.12s  1.58%  strconv.readFloat
+     0.10s  1.32% 52.89%      0.10s  1.32%  runtime.nextFreeFast (inline)
+     0.09s  1.18% 54.08%      0.09s  1.18%  runtime.asyncPreempt
+     0.07s  0.92% 55.00%      0.91s 11.97%  encoding/json.(*decodeState).object
+     0.07s  0.92% 55.92%      0.07s  0.92%  runtime.memclrNoHeapPointers
+     0.07s  0.92% 56.84%      0.16s  2.11%  runtime.scanobject
+     0.06s  0.79% 57.63%      0.06s  0.79%  aeshashbody
+     0.06s  0.79% 58.42%      0.06s  0.79%  runtime.(*mspan).writeHeapBitsSmall
+     0.05s  0.66% 59.08%      0.06s  0.79%  encoding/json.stateInString
+     0.05s  0.66% 59.74%      0.05s  0.66%  runtime.memmove
+     0.05s  0.66% 60.39%      0.05s  0.66%  runtime.write1
+     0.04s  0.53% 60.92%      0.07s  0.92%  encoding/json.(*decodeState).rescanLiteral</pre><footer>Снимок страницы с реальным логом. Это просмотр сохранённых результатов, а не терминал.</footer>

@@ -1,0 +1,29 @@
+server:
+  global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+  persistentVolume:
+    enabled: false
+  retention: 24h
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 768Mi}
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: false
+prometheus-node-exporter:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: telemetry
+        rules:
+          - alert: TelemetryAnomalyBurst
+            expr: sum(increase(telemetry_anomalies_total[1m])) > 5
+            for: 0m
+            labels: {severity: warning}
+            annotations:
+              summary: More than five anomalous telemetry events per minute

@@ -1,0 +1,1 @@
+{"sequence":48957,"sample_count":50,"ready":true,"timestamp":"2026-12-25T19:09:38.820097Z","cpu":{"mean":39.222130602651376,"stddev":3.050378639377615,"z_score":0.15570618488844518,"anomaly":false,"zero_variance":false},"rps":{"mean":496.2940756591012,"stddev":14.573524259789698,"z_score":-1.3383598334837976,"anomaly":false,"zero_variance":false},"anomaly":false}

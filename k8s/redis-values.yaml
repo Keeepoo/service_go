@@ -1,0 +1,21 @@
+architecture: standalone
+auth:
+  enabled: false
+master:
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 256Mi
+commonConfiguration: |-
+  appendonly no
+  save ""
+  maxmemory 128mb
+  maxmemory-policy volatile-lru
+
+image:
+  digest: sha256:94663aefa4f26531c1f63dfe3d0ea175c45a6b70cd3d30323324a86d928532b0

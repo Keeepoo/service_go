@@ -1,0 +1,17 @@
+{
+  "cached": {
+    "n": 200,
+    "mean_ms": 2.608855660801055,
+    "median_ms": 2.489614998921752,
+    "p95_ms": 3.424317023018375
+  },
+  "bypass": {
+    "n": 200,
+    "mean_ms": 2.6755403993593063,
+    "median_ms": 2.5800024886848405,
+    "p95_ms": 3.4472569823265076
+  },
+  "cache_hits": 200,
+  "mean_latency_reduction_percent": 2.4923839151978378,
+  "scope": "200 paired requests per mode after 20 warmup pairs; static shared snapshot; no concurrent ingest"
+}

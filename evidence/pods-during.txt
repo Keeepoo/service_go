@@ -1,0 +1,7 @@
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                            NOMINATED NODE   READINESS GATES
+redis-master-0              1/1     Running   0          2m27s   10.244.0.7    telemetry-final-control-plane   <none>           <none>
+telemetry-d48c84c7f-82lmq   1/1     Running   0          2m33s   10.244.0.5    telemetry-final-control-plane   <none>           <none>
+telemetry-d48c84c7f-8j8jz   1/1     Running   0          32s     10.244.0.16   telemetry-final-control-plane   <none>           <none>
+telemetry-d48c84c7f-9hclv   1/1     Running   0          17s     10.244.0.17   telemetry-final-control-plane   <none>           <none>
+telemetry-d48c84c7f-9xwzn   1/1     Running   0          2m33s   10.244.0.6    telemetry-final-control-plane   <none>           <none>
+telemetry-d48c84c7f-rx64b   1/1     Running   0          32s     10.244.0.15   telemetry-final-control-plane   <none>           <none>

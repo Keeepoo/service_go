@@ -1,0 +1,110 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: telemetry
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: telemetry-config
+  namespace: telemetry
+data:
+  REDIS_ADDR: redis-master:6379
+  GOMAXPROCS: "1" # matches the container CPU limit with Go 1.24
+  WORKERS: "8"
+  QUEUE_SIZE: "1024"
+  HTTP_ADDR: ":8080"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: telemetry
+  namespace: telemetry
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: telemetry}
+  template:
+    metadata:
+      labels: {app: telemetry}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /metrics
+        prometheus.io/port: "8080"
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: api
+          image: telemetry-service:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: telemetry-config}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: "1", memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemetry
+  namespace: telemetry
+spec:
+  selector: {app: telemetry}
+  type: ClusterIP
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: telemetry
+  namespace: telemetry
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: telemetry}
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 120}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: telemetry
+  namespace: telemetry
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /ingest
+            pathType: Prefix
+            backend: {service: {name: telemetry, port: {number: 80}}}
+          - path: /analyze
+            pathType: Prefix
+            backend: {service: {name: telemetry, port: {number: 80}}}
+          - path: /metrics
+            pathType: Prefix
+            backend: {service: {name: telemetry, port: {number: 80}}}
+          - path: /readyz
+            pathType: Exact
+            backend: {service: {name: telemetry, port: {number: 80}}}

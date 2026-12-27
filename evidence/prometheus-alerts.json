@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"TelemetryAnomalyBurst","severity":"warning"},"annotations":{"summary":"More than five anomalous telemetry events per minute"},"state":"firing","activeAt":"2026-12-26T12:23:11.044275662Z","value":"3.92e+02"}]}}
