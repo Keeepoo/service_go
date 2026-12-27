@@ -1,0 +1,6 @@
+.env
+*.kubeconfig
+evidence/*.prof
+__pycache__/
+.venv/
+.DS_Store
